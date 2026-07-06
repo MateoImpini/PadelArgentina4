@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/*
+reset global: sin esta regla, el padding/margin por defecto del navegador
+rompe los anchos calculados en los layouts flex
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*
+color y fondo de la pagina
+*/
+
+.cuerpo-pagina {
+    background-color: rgb(233, 250, 158);
+    font-family: 'Roboto', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: rgb(0, 0, 0);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/*
+navbar: logo a un extremo, enlaces al otro, todo centrado verticalmente
+*/
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+    background-color: rgb(40, 56, 38);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+}
+
+.navbar .subtitulo {
+    color: rgb(255, 255, 255);
+}
+
+.navbar .enlace-nav {
+    color: rgb(233, 250, 158);
+}
+
+.navbar .enlace-nav:hover {
+    color: rgb(255, 255, 255);
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    background-color: rgb(25, 36, 23);
+    margin: -20px -20px 0 -20px;
+    padding: 20px;
+    width: calc(100% + 40px);
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    list-style: none;
+    line-height: 1;
+    width: 100%;
+}
+
+/*
+contenedor principal: secciones apiladas con separacion uniforme via gap
+*/
+
+.main-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px;
+    flex: 1 0 auto;
+}
+
+/*
+contenedor pequeño: cada articulo con aire interno propio
+*/
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background-color: rgb(255, 254, 254);
+    border-radius: 8px;
+}
+
+/*
+grid maestro de la home: mobile-first, 1 columna apilada.
+grid-template-areas nombra cada seccion para reordenar el layout
+sin tocar el orden del HTML al cambiar de breakpoint
+*/
+
+.grid-secciones {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "destacado"
+        "pagos"
+        "envios"
+        "atencion";
+    gap: 24px;
+}
+
+.seccion-destacado {
+    grid-area: destacado;
+}
+
+.seccion-pagos {
+    grid-area: pagos;
+}
+
+.seccion-envios {
+    grid-area: envios;
+}
+
+.seccion-atencion {
+    grid-area: atencion;
+}
+
+/*
+grid de catalogo de productos: mobile-first, 1 columna apilada,
+se abre a 2 y 3 columnas fluidas (fr) en los breakpoints siguientes
+*/
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+/*
+grid de la pagina "sobre nosotros": mobile-first, 1 columna apilada,
+con areas nombradas igual que la home
+*/
+
+.grid-nosotros {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "historia"
+        "mision"
+        "valores"
+        "equipo";
+    gap: 24px;
+}
+
+.seccion-historia {
+    grid-area: historia;
+}
+
+.seccion-mision {
+    grid-area: mision;
+}
+
+.seccion-valores {
+    grid-area: valores;
+}
+
+.seccion-equipo {
+    grid-area: equipo;
+}
+
+.lista-valores {
+    list-style: disc;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/*
+footer: bloques distribuidos con flex y separacion via gap
+*/
+
+.pie-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background-color: rgb(40, 56, 38);
+}
+
+.pie-pagina .titulo-footer {
+    color: rgb(255, 255, 255);
+}
+
+.pie-pagina .parrafo {
+    color: rgb(233, 250, 158);
+}
+
+.pie-pagina .enlace-nav {
+    color: rgb(233, 250, 158);
+}
+
+.pie-pagina .enlace-nav:hover {
+    color: rgb(255, 255, 255);
+}
+
+.footer-copyright {
+    background-color: rgb(58, 77, 55);
+    padding: 16px 20px;
+}
+
+.footer-copyright .parrafo {
+    color: rgb(233, 250, 158);
+}
+
+.redes-sociales {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lista-redes {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+}
+
+/*
+medios de pago y de envio: mismo patron que redes-sociales,
+los logos van en tarjetas blancas para que se lean sobre cualquier fondo
+*/
+
+.medios-pago,
+.medios-envio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lista-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.lista-logos li {
+    display: flex;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+.lista-logos img {
+    display: block;
+    height: 24px;
+    width: auto;
+}
+
+/*
+color y fondo del titulo principal
+*/
+
+.titulo-principal {
+    color: rgb(255, 255, 255);
+    font-size: 50px;
+    font-weight: 700;
+}
+
+/*
+color para los subtitulos de seccion
+*/
+
+.subtitulo {
+    color: rgb(85, 32, 1);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/*
+color para los titulos del footer
+*/
+
+.titulo-footer {
+    color: rgb(32, 12, 0);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+/*
+color de acento, complementario al fondo verde-amarillo, usado para resaltar enlaces y elementos interactivos
+*/
+
+.color-acento {
+    color: rgb(80, 64, 46);
+}
+
+.enlace-nav {
+    color: rgb(80, 64, 46);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.enlace-nav:hover {
+    color: rgb(50, 40, 28);
+    text-decoration: underline;
+}
+
+/*
+figure en columna para que el figcaption quede siempre debajo de la imagen
+*/
+
+figure {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/*
+clase para diferenciar el texto destacado de la paleta pro
+*/
+
+.texto-paleta-pro {
+    display: inline-block;
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+    font-weight: 500;
+    background-color: rgb(255, 254, 254);
+    border-left: 4px solid rgb(80, 64, 46);
+    padding: 4px 8px;
+}
+
+/*
+precio y cuotas de un producto
+*/
+
+.precio {
+    color: rgb(85, 32, 1);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.cuotas {
+    color: rgb(80, 64, 46);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/*
+clase para los parrafos generales
+*/
+
+.parrafo {
+    color: rgb(0, 0, 0);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/*
+============================
+Escalera responsiva (mobile-first)
+============================
+*/
+
+/*
+tablet: la grilla de la home pasa a 2 columnas y el catalogo a 2 columnas
+*/
+
+@media (min-width: 768px) {
+    .grid-secciones {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "destacado destacado"
+            "pagos envios"
+            "atencion atencion";
+    }
+
+    .grid-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-nosotros {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "historia historia"
+            "mision valores"
+            "equipo equipo";
+    }
+}
+
+/*
+desktop: la grilla de la home pasa a 3 columnas (destacado ocupa todo el ancho
+superior) y el catalogo de productos muestra 3 columnas
+*/
+
+@media (min-width: 1024px) {
+    .grid-secciones {
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-areas:
+            "destacado destacado destacado"
+            "pagos envios atencion";
+    }
+
+    .grid-productos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-nosotros {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas: "historia mision valores equipo";
+    }
+
+    .nav-links {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+    }
+
+    .logo {
+        width: auto;
+        margin-right: 0;
+        margin-bottom: -20px;
+    }
+}
